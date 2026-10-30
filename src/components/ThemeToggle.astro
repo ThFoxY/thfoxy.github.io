@@ -1,4 +1,7 @@
 ---
+import { t } from '@/i18n/ui';
+import { SITE } from '@/site.config';
+
 // Pairs with the no-FOUC inline script in BaseLayout's <head>, which sets
 // the initial .dark class before first paint. This component only handles
 // the click-to-toggle interaction after that.
@@ -7,7 +10,7 @@
 <button
   type="button"
   data-theme-toggle
-  aria-label="Switch between light and dark theme"
+  aria-label={t(SITE.locale, 'theme.toggle')}
   class="text-ink-soft hover:border-signal hover:text-signal border-line flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors"
 >
   <svg

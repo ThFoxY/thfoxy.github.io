@@ -13,23 +13,23 @@
 :root {
   color-scheme: light;
 
-  --paper: #f7f6f3; /* page background */
-  --ink: #15161b; /* primary text */
-  --ink-soft: #5b5d66; /* secondary text */
-  --signal: #3d3dff; /* the one accent color */
-  --line: #e4e2dc; /* borders, rules */
-  --surface: #efeeea; /* cards, raised panels */
+  --paper: #ffffff; /* page background */
+  --ink: #1a1a1a; /* primary text */
+  --ink-soft: #5f6368; /* secondary text */
+  --signal: #2a5bd7; /* the one accent color */
+  --line: #e5e7eb; /* borders, rules */
+  --surface: #f5f5f5; /* cards, raised panels */
 }
 
 .dark {
   color-scheme: dark;
 
-  --paper: #101114;
-  --ink: #f2f1ed;
-  --ink-soft: #9a9ca6;
-  --signal: #7b7bff;
-  --line: #26272c;
-  --surface: #1a1b20;
+  --paper: #131416;
+  --ink: #ececec;
+  --ink-soft: #a0a3a8;
+  --signal: #8ab4f8;
+  --line: #2a2c30;
+  --surface: #1c1e21;
 }
 
 /* `inline` keeps these resolving against the live --paper/--ink/etc custom
@@ -44,9 +44,8 @@
   --color-surface: var(--surface);
 
   /* Astro's Fonts API exposes the loaded families on --ff-* (see
-     astro.config.mjs). These map them to font-display / font-body /
-     font-mono utility classes. */
-  --font-display: var(--ff-display);
+     astro.config.mjs). These map them to the font-body / font-mono
+     utility classes. */
   --font-body: var(--ff-body);
   --font-mono: var(--ff-mono);
 }
@@ -93,7 +92,7 @@
 /* Tune @tailwindcss/typography to use the site's tokens instead of its
    default gray scale, so rendered Markdown matches the rest of the page. */
 .prose {
-  --tw-prose-body: var(--color-ink-soft);
+  --tw-prose-body: var(--color-ink);
   --tw-prose-headings: var(--color-ink);
   --tw-prose-bold: var(--color-ink);
   --tw-prose-links: var(--color-signal);
@@ -102,9 +101,6 @@
   --tw-prose-quotes: var(--color-ink);
   --tw-prose-quote-borders: var(--color-signal);
   --tw-prose-code: var(--color-ink);
-}
-.prose :where(h2, h3, h4) {
-  font-family: var(--font-display);
 }
 .prose :where(a) {
   text-decoration-thickness: 1px;
