@@ -1,22 +1,18 @@
 // Edit this file to re-label the entire site. Header, Footer, the homepage
 // and SEO defaults all read from here instead of hardcoding copy.
 export const SITE = {
-  name: 'John Doe',
-  role: 'Product design & frontend engineering',
-  email: 'johndoe@example.com',
-  tagline: 'I design and build interfaces that hold up under real use.',
-  description:
-    'Portfolio of John Doe — product design and frontend engineering, with an emphasis on speed, clarity, and the details most people skip.',
-  status: 'Currently building at Studio Co · open to new work, Q3 2026',
+  name: 'David Melocco',
+  email: 'davidmel7562@gmail.com',
+  tagline: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+  bio: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+  description: 'Blog de David Melocco, développeur : articles et projets.',
   social: [
-    { label: 'GitHub', href: 'https://github.com/your-username' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/your-username' },
-    { label: 'X', href: 'https://x.com/your-username' },
+    { label: 'GitHub', href: 'https://github.com/ThFoxY' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/david-melocco-4ba965341/' },
+    { label: 'CV', href: 'https://thfoxy.github.io/cv/' },
   ],
-  locale: 'en',
+  locale: 'fr',
 } as const;
 
-export const NAV_LINKS = [
-  { label: 'Work', href: '/work' },
-  { label: 'About', href: '/about' },
-] as const;
+// `key` points at the label in src/i18n/ui.ts.
+export const NAV_LINKS = [{ key: 'nav.about', href: '/about' }] as const;

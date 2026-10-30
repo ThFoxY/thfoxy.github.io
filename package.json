@@ -1,25 +1,16 @@
 {
-  "name": "portfolio-starter",
+  "name": "thfoxy.github.io",
   "type": "module",
   "version": "1.0.0",
-  "private": false,
+  "private": true,
   "description": "A minimal, professional portfolio starter for Astro — TypeScript, Tailwind CSS v4, Content Collections, dark mode, and full SEO, with no unnecessary dependencies.",
-  "keywords": [
-    "astro",
-    "astro-theme",
-    "astro-template",
-    "portfolio",
-    "tailwindcss",
-    "typescript",
-    "starter"
-  ],
   "license": "MIT",
-  "author": "Bracozs",
+  "author": "ThFoxY",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-username/portfolio-starter"
+    "url": "https://github.com/ThFoxY/thfoxy.github.io"
   },
-  "homepage": "https://github.com/your-username/portfolio-starter",
+  "homepage": "https://thfoxy.github.io",
   "engines": {
     "node": ">=22.0.0"
   },
