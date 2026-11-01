@@ -9,8 +9,8 @@ Reference them with the built-in `<Image />` component instead of a plain
 
 ```astro
 ---
-import { Image } from 'astro:assets';
-import portrait from '@/assets/images/portrait.jpg';
+import { Image } from "astro:assets"
+import portrait from "@/assets/images/portrait.jpg"
 ---
 
 <Image src={portrait} alt="A short, real description of the photo" width={480} />

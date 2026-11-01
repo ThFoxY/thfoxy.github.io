@@ -1,11 +1,11 @@
 // @ts-check
-import { defineConfig, fontProviders } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
-import tailwindcss from '@tailwindcss/vite';
+import { defineConfig, fontProviders } from "astro/config"
+import sitemap from "@astrojs/sitemap"
+import tailwindcss from "@tailwindcss/vite"
 
 // Replace with your production URL after deploying to Vercel / Netlify.
 // It powers the sitemap and the canonical / Open Graph URLs in BaseLayout.
-const SITE_URL = 'https://thfoxy.github.io';
+const SITE_URL = "https://thfoxy.github.io"
 
 export default defineConfig({
   site: SITE_URL,
@@ -26,18 +26,18 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Inter',
-      cssVariable: '--ff-body',
-      weights: ['400', '500', '600'],
-      styles: ['normal', 'italic'],
-      subsets: ['latin'],
+      name: "Inter",
+      cssVariable: "--ff-body",
+      weights: ["400", "500", "600"],
+      styles: ["normal", "italic"],
+      subsets: ["latin"],
     },
     {
       provider: fontProviders.google(),
-      name: 'JetBrains Mono',
-      cssVariable: '--ff-mono',
-      weights: ['400', '700'],
-      subsets: ['latin'],
+      name: "JetBrains Mono",
+      cssVariable: "--ff-mono",
+      weights: ["400", "700"],
+      subsets: ["latin"],
     },
   ],
-});
+})
