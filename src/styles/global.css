@@ -1,5 +1,5 @@
-@import 'tailwindcss';
-@plugin '@tailwindcss/typography';
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 /* Make the `dark:` variant respond to a `.dark` class instead of OS
    preference, so the toggle in <ThemeToggle /> can override the system. */

@@ -1,24 +1,24 @@
 // src/utils/formatDate.ts
-import type { Lang } from '@/i18n/ui';
+import type { Lang } from "@/i18n/ui"
 
-type DateStyle = 'long' | 'medium' | 'short' | 'compact';
+type DateStyle = "long" | "medium" | "short" | "compact"
 
 const dateStyles: Record<DateStyle, Intl.DateTimeFormatOptions> = {
-  long: { dateStyle: 'long' },
-  medium: { dateStyle: 'medium' },
-  short: { dateStyle: 'short' },
-  compact: { year: 'numeric', month: '2-digit' },
-};
+  long: { dateStyle: "long" },
+  medium: { dateStyle: "medium" },
+  short: { dateStyle: "short" },
+  compact: { year: "numeric", month: "2-digit" },
+}
 
 export function formatDate(
   date: Date,
   lang: Lang,
-  style: DateStyle = 'long',
+  style: DateStyle = "long",
   options?: Intl.DateTimeFormatOptions,
 ) {
   return new Intl.DateTimeFormat(lang, {
-    timeZone: 'UTC',
+    timeZone: "UTC",
     ...dateStyles[style],
     ...options,
-  }).format(date);
+  }).format(date)
 }

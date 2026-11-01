@@ -1,10 +1,10 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import SectionHeading from '@/components/SectionHeading.astro';
-import { t } from '@/i18n/ui';
-import { SITE } from '@/site.config';
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import SectionHeading from "@/components/SectionHeading.astro"
+import { t } from "@/i18n/ui"
+import { SITE } from "@/site.config"
 
-const lang = SITE.locale;
+const lang = SITE.locale
 ---
 
 <BaseLayout title={SITE.name}>
@@ -18,21 +18,21 @@ const lang = SITE.locale;
   </section>
 
   <section id="about" class="mx-auto max-w-3xl px-6 pb-14">
-    <SectionHeading title={t(lang, 'home.about')} />
+    <SectionHeading title={t(lang, "home.about")} />
     <p class="max-w-xl leading-relaxed">
       {SITE.bio}
     </p>
     <a href="/about" class="text-signal mt-3 inline-block hover:underline">
-      {t(lang, 'home.aboutMore')}
+      {t(lang, "home.aboutMore")}
     </a>
   </section>
 
   <section id="contact" class="mx-auto max-w-3xl px-6 pb-24">
-    <SectionHeading title={t(lang, 'home.contact')} />
+    <SectionHeading title={t(lang, "home.contact")} />
     <ul class="flex flex-wrap gap-x-6 gap-y-2">
       <li>
         <a href={`mailto:${SITE.email}`} class="text-signal hover:underline">
-          {t(lang, 'home.email')}
+          {t(lang, "home.email")}
         </a>
       </li>
       {
