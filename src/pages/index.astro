@@ -1,10 +1,18 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro"
+import EntryRow from "@/components/EntryRow.astro"
+import ProjectCard from "@/components/ProjectCard.astro"
 import SectionHeading from "@/components/SectionHeading.astro"
 import { t } from "@/i18n/ui"
 import { SITE } from "@/site.config"
+import { getPosts, getProjects } from "@/utils/content"
+
+const MAX_POSTS = 3
+const MAX_PROJECTS = 5
 
 const lang = SITE.locale
+const posts = (await getPosts(lang)).slice(0, MAX_POSTS)
+const projects = (await getProjects(lang)).slice(0, MAX_PROJECTS)
 ---
 
 <BaseLayout title={SITE.name}>
@@ -26,6 +34,38 @@ const lang = SITE.locale
       {t(lang, "home.aboutMore")}
     </a>
   </section>
+
+  {
+    posts.length > 0 && (
+      <section id="posts" class="mx-auto max-w-3xl px-6 pb-14">
+        <SectionHeading
+          title={t(lang, "home.posts")}
+          link={{ label: t(lang, "home.allPosts"), href: "/blog" }}
+        />
+        <ul>
+          {posts.map((post) => (
+            <EntryRow entry={post} />
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    projects.length > 0 && (
+      <section id="projects" class="mx-auto max-w-3xl px-6 pb-14">
+        <SectionHeading
+          title={t(lang, "home.projects")}
+          link={{ label: t(lang, "home.allProjects"), href: "/projects" }}
+        />
+        <ul class="-mx-6 flex snap-x snap-mandatory scroll-px-6 [scrollbar-width:thin] [scrollbar-color:var(--line)_transparent] gap-4 overflow-x-auto px-6 pb-3 sm:mx-0 sm:scroll-px-0 sm:px-0">
+          {projects.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </ul>
+      </section>
+    )
+  }
 
   <section id="contact" class="mx-auto max-w-3xl px-6 pb-24">
     <SectionHeading title={t(lang, "home.contact")} />

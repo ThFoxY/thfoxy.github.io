@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets"
+import type { CollectionEntry } from "astro:content"
+import TagList from "@/components/TagList.astro"
+import { getEntryImage, getEntryMeta, getEntryUrl } from "@/utils/content"
+
+interface Props {
+  entry: CollectionEntry<"blog"> | CollectionEntry<"projects">
+  headingTag?: "h2" | "h3"
+}
+
+const { entry, headingTag: Heading = "h3" } = Astro.props
+const { title, description, tags } = entry.data
+const image = getEntryImage(entry)
+---
+
+<li class="group border-line relative flex gap-4 border-b py-5 first:pt-0 last:border-b-0 sm:gap-5">
+  {
+    image && (
+      // The title next to it already names the link, so the alt text would only repeat it.
+      <Image
+        src={image.src}
+        alt=""
+        width={192}
+        height={192}
+        class="bg-surface size-20 shrink-0 rounded-md object-cover sm:size-24"
+      />
+    )
+  }
+  <div class="min-w-0 flex-1">
+    <Heading class="text-ink group-hover:text-signal leading-snug font-semibold transition-colors">
+      <a href={getEntryUrl(entry)} class="after:absolute after:inset-0">{title}</a>
+    </Heading>
+    <p class="text-ink-soft mt-1 text-sm">{description}</p>
+    <p class="text-ink-soft mt-2 font-mono text-xs">{getEntryMeta(entry)}</p>
+    <TagList tags={tags} class="mt-2.5" />
+  </div>
+</li>

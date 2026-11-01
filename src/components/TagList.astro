@@ -1,0 +1,32 @@
+---
+import { getTagColors } from "@/utils/tags"
+
+interface Props {
+  tags: string[]
+  class?: string
+}
+
+const { tags, class: className } = Astro.props
+---
+
+{
+  tags.length > 0 && (
+    <ul class:list={["flex flex-wrap gap-1.5", className]}>
+      {tags.map((tag) => {
+        const colors = getTagColors(tag)
+        return (
+          <li
+            class:list={[
+              // The ring keeps a pill visible when its color is close to the page background.
+              "ring-ink/15 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset",
+              !colors && "bg-surface text-ink-soft",
+            ]}
+            style={colors && { backgroundColor: colors.background, color: colors.color }}
+          >
+            {tag}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}

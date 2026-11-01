@@ -15,4 +15,8 @@ export const SITE = {
 } as const
 
 // `key` points at the label in src/i18n/ui.ts.
-export const NAV_LINKS = [{ key: "nav.about", href: "/about" }] as const
+export const NAV_LINKS = [
+  { key: "nav.blog", href: "/blog" },
+  { key: "nav.projects", href: "/projects" },
+  { key: "nav.about", href: "/about" },
+] as const

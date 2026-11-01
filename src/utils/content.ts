@@ -1,7 +1,8 @@
 // src/utils/content.ts
 import { getCollection, getEntry, type CollectionEntry } from "astro:content"
-import type { Lang } from "@/i18n/ui"
+import { t, type Lang } from "@/i18n/ui"
 import { SITE } from "@/site.config"
+import { formatDate } from "@/utils/formatDate"
 
 type Post = CollectionEntry<"blog">
 type Project = CollectionEntry<"projects">
@@ -94,4 +95,28 @@ export async function getProjectPosts(project: Project, lang: Lang = SITE.locale
 export function getReadingTime(entry: { body?: string }) {
   const words = entry.body?.trim().split(/\s+/).length ?? 0
   return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE))
+}
+
+export function getEntryUrl(entry: Post | Project) {
+  return `/${entry.collection}/${slugOf(entry)}`
+}
+
+export function getEntryImage(entry: Post | Project) {
+  return entry.collection === "blog" ? entry.data.cover : entry.data.images[0]
+}
+
+// "2025 – 2026", or a single year when the project fits within one.
+function getProjectPeriod({ data }: Project, lang: Lang) {
+  const start = formatDate(data.startedAt, lang, "year")
+  const end = data.endedAt && formatDate(data.endedAt, lang, "year")
+  return end && end !== start ? `${start} – ${end}` : start
+}
+
+// The line under an entry's title in lists.
+export function getEntryMeta(entry: Post | Project, lang: Lang = SITE.locale) {
+  if (entry.collection === "blog") {
+    const date = formatDate(entry.data.publishedAt, lang, "medium")
+    return `${date} · ${getReadingTime(entry)} ${t(lang, "post.readingTime")}`
+  }
+  return `${getProjectPeriod(entry, lang)} · ${t(lang, `status.${entry.data.status}` as const)}`
 }
