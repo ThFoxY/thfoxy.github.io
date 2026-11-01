@@ -64,6 +64,7 @@ const project = await getPostProject(post, lang)
     <EntryNav
       newer={newer}
       older={older}
+      label={t(lang, "post.nav")}
       list={{ label: t(lang, "post.allPosts"), href: "/blog" }}
     />
   </Fragment>

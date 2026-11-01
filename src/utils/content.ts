@@ -105,16 +105,20 @@ export function getEntryImage(entry: Post | Project) {
   return entry.collection === "blog" ? entry.data.cover : entry.data.images[0]
 }
 
+// "Author1, Author2 and Author3"
+export function getAuthors({ data }: Post | Project, lang: Lang = SITE.locale) {
+  return new Intl.ListFormat(lang, { type: "conjunction" }).format(data.authors)
+}
+
 // "By Author1 and Author2", or "By Author1" if there's only one.
-export function getByline({ data }: Post | Project, lang: Lang = SITE.locale) {
-  const authors = new Intl.ListFormat(lang, { type: "conjunction" }).format(data.authors)
-  return `${t(lang, "post.by")} ${authors}`
+export function getByline(entry: Post | Project, lang: Lang = SITE.locale) {
+  return `${t(lang, "post.by")} ${getAuthors(entry, lang)}`
 }
 
 // "2025 – 2026", or a single year when the project fits within one.
-function getProjectPeriod({ data }: Project, lang: Lang) {
-  const start = formatDate(data.startedAt, lang, "year")
-  const end = data.endedAt && formatDate(data.endedAt, lang, "year")
+export function getProjectPeriod({ data }: Project, lang: Lang, style: "year" | "month" = "year") {
+  const start = formatDate(data.startedAt, lang, style)
+  const end = data.endedAt && formatDate(data.endedAt, lang, style)
   return end && end !== start ? `${start} – ${end}` : start
 }
 

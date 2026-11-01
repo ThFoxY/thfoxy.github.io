@@ -1,0 +1,61 @@
+---
+import { render } from "astro:content"
+import Carousel from "@/components/Carousel.astro"
+import EntryNav from "@/components/EntryNav.astro"
+import EntryRow from "@/components/EntryRow.astro"
+import ProjectFacts from "@/components/ProjectFacts.astro"
+import SectionHeading from "@/components/SectionHeading.astro"
+import { t } from "@/i18n/ui"
+import ArticleLayout from "@/layouts/ArticleLayout.astro"
+import { SITE } from "@/site.config"
+import { getAdjacent, getProjectPosts, getProjects, slugOf } from "@/utils/content"
+
+export async function getStaticPaths() {
+  const projects = await getProjects()
+  return projects.map((project) => ({
+    params: { slug: slugOf(project) },
+    props: { project, ...getAdjacent(projects, project) },
+  }))
+}
+
+const { project, newer, older } = Astro.props
+const { title, description, images } = project.data
+const lang = SITE.locale
+const { Content, headings } = await render(project)
+const posts = await getProjectPosts(project, lang)
+const isCarousel = images.length > 1
+---
+
+<ArticleLayout
+  title={title}
+  description={description}
+  cover={isCarousel ? undefined : images[0]}
+  headings={headings}
+>
+  {isCarousel && <Carousel slot="media" images={images} />}
+
+  <ProjectFacts slot="meta" project={project} />
+
+  <Content />
+
+  <Fragment slot="footer">
+    {
+      posts.length > 0 && (
+        <section class="mt-12">
+          <SectionHeading title={t(lang, "project.posts")} />
+          <ul>
+            {posts.map((post) => (
+              <EntryRow entry={post} />
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    <EntryNav
+      newer={newer}
+      older={older}
+      label={t(lang, "project.nav")}
+      list={{ label: t(lang, "project.allProjects"), href: "/projects" }}
+    />
+  </Fragment>
+</ArticleLayout>

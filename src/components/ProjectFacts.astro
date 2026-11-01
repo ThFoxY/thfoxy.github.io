@@ -1,0 +1,75 @@
+---
+import type { CollectionEntry } from "astro:content"
+import FormattedDate from "@/components/FormattedDate.astro"
+import TagList from "@/components/TagList.astro"
+import { t } from "@/i18n/ui"
+import { SITE } from "@/site.config"
+import { getAuthors, getProjectPeriod } from "@/utils/content"
+
+interface Props {
+  project: CollectionEntry<"projects">
+}
+
+const { project } = Astro.props
+const { status, role, updatedAt, authors, tags, links } = project.data
+const lang = SITE.locale
+---
+
+<dl
+  class="border-line [&_dt]:text-ink-soft mt-6 grid grid-cols-[max-content_minmax(0,1fr)] gap-x-6 gap-y-2 border-y py-4 text-sm"
+>
+  <dt>{t(lang, "project.period")}</dt>
+  <dd>{getProjectPeriod(project, lang, "month")}</dd>
+
+  <dt>{t(lang, "project.status")}</dt>
+  <dd>{t(lang, `status.${status}` as const)}</dd>
+
+  {
+    updatedAt && (
+      <>
+        <dt>{t(lang, "project.updatedAt")}</dt>
+        <dd>
+          <FormattedDate date={updatedAt} />
+        </dd>
+      </>
+    )
+  }
+
+  {
+    role && (
+      <>
+        <dt>{t(lang, "project.role")}</dt>
+        <dd>{role}</dd>
+      </>
+    )
+  }
+
+  <dt>{t(lang, authors.length > 1 ? "project.authors" : "project.author")}</dt>
+  <dd>{getAuthors(project, lang)}</dd>
+
+  {
+    tags.length > 0 && (
+      <>
+        <dt>{t(lang, "project.stack")}</dt>
+        <dd>
+          <TagList tags={tags} />
+        </dd>
+      </>
+    )
+  }
+
+  {
+    links.length > 0 && (
+      <>
+        <dt>{t(lang, "project.links")}</dt>
+        <dd class="flex flex-wrap gap-x-4 gap-y-1">
+          {links.map((link) => (
+            <a href={link.url} class="text-signal hover:underline">
+              {link.label} ↗
+            </a>
+          ))}
+        </dd>
+      </>
+    )
+  }
+</dl>

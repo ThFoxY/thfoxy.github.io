@@ -4,7 +4,7 @@ description: Exemple complet, en cours, avec plusieurs auteurs, un carrousel et 
 startedAt: 2026-03-01
 status: in-progress
 role: Développement full-stack
-authors: ["David", "John Doe 2", "Jane Doe 3"]
+authors: ["David", "John Doe", "Jane Doe"]
 tags: ["TypeScript", "Astro", "Node.js"]
 images:
   - src: ./image-1.jpg

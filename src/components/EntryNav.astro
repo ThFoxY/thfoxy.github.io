@@ -9,14 +9,15 @@ type Entry = CollectionEntry<"blog"> | CollectionEntry<"projects">
 interface Props {
   newer?: Entry
   older?: Entry
+  label: string
   list: { label: string; href: string }
 }
 
-const { newer, older, list } = Astro.props
+const { newer, older, label, list } = Astro.props
 const lang = SITE.locale
 ---
 
-<nav class="border-line mt-12 border-t pt-8" aria-label={t(lang, "entryNav.label")}>
+<nav class="border-line mt-12 border-t pt-8" aria-label={label}>
   {
     (older || newer) && (
       <div class="mb-6 grid gap-4 sm:grid-cols-2 sm:gap-6">

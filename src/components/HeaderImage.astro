@@ -1,0 +1,24 @@
+---
+import { Image } from "astro:assets"
+
+interface Props {
+  image: { src: ImageMetadata; alt: string }
+  // Only the first image of a page is worth loading right away.
+  eager?: boolean
+  class?: string
+}
+
+const { image, eager = true, class: className } = Astro.props
+---
+
+<Image
+  src={image.src}
+  alt={image.alt}
+  width={672}
+  height={378}
+  widths={[672, 1344]}
+  sizes="(min-width: 768px) 672px, 100vw"
+  loading={eager ? "eager" : "lazy"}
+  fetchpriority={eager ? "high" : undefined}
+  class:list={["bg-surface aspect-video w-full object-cover", className]}
+/>

@@ -1,7 +1,7 @@
 ---
 import type { MarkdownHeading } from "astro"
-import { Image } from "astro:assets"
 import BaseLayout from "@/layouts/BaseLayout.astro"
+import HeaderImage from "@/components/HeaderImage.astro"
 import TableOfContents from "@/components/TableOfContents.astro"
 
 // A short article reads fine without a table of contents.
@@ -24,21 +24,8 @@ const tocHeadings = headings.filter(({ depth, slug }) => depth <= 3 && slug !== 
     <div class="max-w-2xl">
       <article>
         <header>
-          {
-            cover && (
-              <Image
-                src={cover.src}
-                alt={cover.alt}
-                width={672}
-                height={378}
-                widths={[672, 1344]}
-                sizes="(min-width: 768px) 672px, 100vw"
-                loading="eager"
-                fetchpriority="high"
-                class="bg-surface mb-8 aspect-video w-full rounded-lg object-cover"
-              />
-            )
-          }
+          {cover && <HeaderImage image={cover} class="mb-8 rounded-lg" />}
+          <slot name="media" />
           <h1 class="text-ink text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
           <slot name="meta" />
         </header>
