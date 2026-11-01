@@ -1,0 +1,43 @@
+---
+import type { CollectionEntry } from "astro:content"
+import { t } from "@/i18n/ui"
+import { SITE } from "@/site.config"
+import { getEntryUrl } from "@/utils/content"
+
+type Entry = CollectionEntry<"blog"> | CollectionEntry<"projects">
+
+interface Props {
+  newer?: Entry
+  older?: Entry
+  list: { label: string; href: string }
+}
+
+const { newer, older, list } = Astro.props
+const lang = SITE.locale
+---
+
+<nav class="border-line mt-12 border-t pt-8" aria-label={t(lang, "entryNav.label")}>
+  {
+    (older || newer) && (
+      <div class="mb-6 grid gap-4 sm:grid-cols-2 sm:gap-6">
+        {older && (
+          <a href={getEntryUrl(older)} class="group min-w-0">
+            <span class="text-ink-soft block text-sm">{t(lang, "entryNav.previous")}</span>
+            <span class="text-ink group-hover:text-signal block truncate font-medium transition-colors">
+              {older.data.title}
+            </span>
+          </a>
+        )}
+        {newer && (
+          <a href={getEntryUrl(newer)} class="group min-w-0 sm:col-start-2 sm:text-right">
+            <span class="text-ink-soft block text-sm">{t(lang, "entryNav.next")}</span>
+            <span class="text-ink group-hover:text-signal block truncate font-medium transition-colors">
+              {newer.data.title}
+            </span>
+          </a>
+        )}
+      </div>
+    )
+  }
+  <a href={list.href} class="text-signal text-sm hover:underline">{list.label}</a>
+</nav>

@@ -1,0 +1,14 @@
+---
+import type { Lang } from "@/i18n/ui"
+import { SITE } from "@/site.config"
+import { formatDate } from "@/utils/formatDate"
+
+interface Props {
+  date: Date
+  lang?: Lang
+}
+
+const { date, lang = SITE.locale } = Astro.props
+---
+
+<time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time>

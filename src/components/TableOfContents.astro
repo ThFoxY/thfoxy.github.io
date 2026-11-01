@@ -1,0 +1,27 @@
+---
+import type { MarkdownHeading } from "astro"
+import { t } from "@/i18n/ui"
+import { SITE } from "@/site.config"
+
+interface Props {
+  headings: MarkdownHeading[]
+}
+
+const { headings } = Astro.props
+const lang = SITE.locale
+---
+
+<nav class="border-line mt-8 border-l-2 pl-4" aria-labelledby="toc-title">
+  <p id="toc-title" class="text-ink text-sm font-semibold">{t(lang, "post.toc")}</p>
+  <ul class="mt-2 space-y-1.5">
+    {
+      headings.map(({ depth, slug, text }) => (
+        <li class:list={["text-sm", depth > 2 && "pl-4"]}>
+          <a href={`#${slug}`} class="text-ink-soft hover:text-signal transition-colors">
+            {text}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

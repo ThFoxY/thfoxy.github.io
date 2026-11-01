@@ -1,21 +1,25 @@
 ---
 import { render } from "astro:content"
-import BaseLayout from "@/layouts/BaseLayout.astro"
+import FormattedDate from "@/components/FormattedDate.astro"
+import { t } from "@/i18n/ui"
+import ArticleLayout from "@/layouts/ArticleLayout.astro"
+import { SITE } from "@/site.config"
 import { getPage } from "@/utils/content"
 
 const page = await getPage("about")
-const { title, description } = page.data
-const { Content } = await render(page)
+const { title, description, cover, updatedAt } = page.data
+const lang = SITE.locale
+const { Content, headings } = await render(page)
 ---
 
-<BaseLayout title={title} description={description}>
-  <section class="mx-auto max-w-3xl px-6 pt-16 pb-24 sm:pt-24">
-    <h1 class="text-ink text-3xl font-semibold tracking-tight sm:text-4xl">
-      {title}
-    </h1>
+<ArticleLayout title={title} description={description} cover={cover} headings={headings}>
+  {
+    updatedAt && (
+      <p slot="meta" class="text-ink-soft mt-4 font-mono text-xs">
+        {t(lang, "post.updatedAt")} <FormattedDate date={updatedAt} />
+      </p>
+    )
+  }
 
-    <div class="prose prose-sm sm:prose-base mt-8 max-w-2xl">
-      <Content />
-    </div>
-  </section>
-</BaseLayout>
+  <Content />
+</ArticleLayout>

@@ -2,7 +2,7 @@
 title: Duis aute irure dolor
 description: Exemple avec une image verticale, pour tester son recadrage en carré dans les listes.
 publishedAt: 2026-06-15
-authors: ["David"]
+authors: ["David", "John Doe", "Jane Doe"]
 tags: ["C", "C++"]
 cover:
   src: ./cover.jpg

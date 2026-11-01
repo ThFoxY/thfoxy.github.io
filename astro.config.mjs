@@ -15,6 +15,14 @@ export default defineConfig({
   // Prefetches internal links on hover/viewport entry for near-instant navigation.
   prefetch: true,
 
+  markdown: {
+    shikiConfig: {
+      themes: { light: "github-light-default", dark: "github-dark-default" },
+      // Colors are applied in src/styles/global.css, from the .dark class.
+      defaultColor: false,
+    },
+  },
+
   vite: {
     plugins: [tailwindcss()],
   },

@@ -1,0 +1,56 @@
+---
+import type { MarkdownHeading } from "astro"
+import { Image } from "astro:assets"
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import TableOfContents from "@/components/TableOfContents.astro"
+
+// A short article reads fine without a table of contents.
+const MIN_TOC_HEADINGS = 4
+
+interface Props {
+  title: string
+  description: string
+  cover?: { src: ImageMetadata; alt: string }
+  headings?: MarkdownHeading[]
+}
+
+const { title, description, cover, headings = [] } = Astro.props
+// "footnote-label" is the hidden title that Markdown adds above footnotes.
+const tocHeadings = headings.filter(({ depth, slug }) => depth <= 3 && slug !== "footnote-label")
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="mx-auto max-w-3xl px-6 pt-10 pb-24 sm:pt-16">
+    <div class="max-w-2xl">
+      <article>
+        <header>
+          {
+            cover && (
+              <Image
+                src={cover.src}
+                alt={cover.alt}
+                width={672}
+                height={378}
+                widths={[672, 1344]}
+                sizes="(min-width: 768px) 672px, 100vw"
+                loading="eager"
+                fetchpriority="high"
+                class="bg-surface mb-8 aspect-video w-full rounded-lg object-cover"
+              />
+            )
+          }
+          <h1 class="text-ink text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+          <slot name="meta" />
+        </header>
+
+        {tocHeadings.length >= MIN_TOC_HEADINGS && <TableOfContents headings={tocHeadings} />}
+
+        <div class="prose mt-8 max-w-none">
+          <slot />
+        </div>
+      </article>
+
+      <slot name="footer" />
+    </div>
+  </div>
+</BaseLayout>

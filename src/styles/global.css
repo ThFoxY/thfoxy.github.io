@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Set by the Markdown processor on the title above footnotes, out of Tailwind's sight. */
+@source inline("sr-only");
+
 /* Make the `dark:` variant respond to a `.dark` class instead of OS
    preference, so the toggle in <ThemeToggle /> can override the system. */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -101,8 +104,65 @@
   --tw-prose-quotes: var(--color-ink);
   --tw-prose-quote-borders: var(--color-signal);
   --tw-prose-code: var(--color-ink);
+  --tw-prose-counters: var(--color-ink-soft);
+  --tw-prose-captions: var(--color-ink-soft);
+  --tw-prose-th-borders: var(--color-line);
+  --tw-prose-td-borders: var(--color-line);
+  --tw-prose-pre-bg: var(--color-paper);
+  --tw-prose-pre-code: var(--color-ink);
+
+  overflow-wrap: break-word;
 }
 .prose :where(a) {
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+}
+/* Keeps a heading clear of the sticky header when reached through a link. */
+.prose :where(h2, h3, h4) {
+  scroll-margin-top: 5rem;
+}
+.prose :where(code):not(:where(pre code)) {
+  background-color: var(--color-surface);
+  border-radius: 0.25rem;
+  font-weight: 400;
+  padding: 0.125rem 0.3rem;
+}
+.prose :where(code)::before,
+.prose :where(code)::after,
+.prose :where(blockquote p)::before,
+.prose :where(blockquote p)::after {
+  content: none;
+}
+.prose :where(img) {
+  border-radius: 0.5rem;
+}
+.prose :where(.task-list-item) {
+  list-style: none;
+  margin-left: -1.625em;
+  padding-left: 0;
+}
+/* Wide tables scroll on their own rather than stretching the page on phones. */
+@media (width < 40rem) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+.prose .footnotes {
+  border-top: 1px solid var(--color-line);
+  color: var(--color-ink-soft);
+  font-size: 0.875em;
+  margin-top: 3em;
+}
+
+/* Shiki leaves both themes in --shiki-light and --shiki-dark. Blocks sit on the
+   page background: comments fall below 4.5:1 on --surface in the light theme. */
+.astro-code {
+  border: 1px solid var(--color-line);
+}
+.astro-code span {
+  color: var(--shiki-light);
+}
+.dark .astro-code span {
+  color: var(--shiki-dark);
 }

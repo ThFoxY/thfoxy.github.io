@@ -1,0 +1,70 @@
+---
+import { render } from "astro:content"
+import EntryNav from "@/components/EntryNav.astro"
+import FormattedDate from "@/components/FormattedDate.astro"
+import TagList from "@/components/TagList.astro"
+import { t } from "@/i18n/ui"
+import ArticleLayout from "@/layouts/ArticleLayout.astro"
+import { SITE } from "@/site.config"
+import {
+  getAdjacent,
+  getByline,
+  getEntryUrl,
+  getPostProject,
+  getPosts,
+  getReadingTime,
+  slugOf,
+} from "@/utils/content"
+
+export async function getStaticPaths() {
+  const posts = await getPosts()
+  return posts.map((post) => ({
+    params: { slug: slugOf(post) },
+    props: { post, ...getAdjacent(posts, post) },
+  }))
+}
+
+const { post, newer, older } = Astro.props
+const { title, description, cover, publishedAt, updatedAt, tags } = post.data
+const lang = SITE.locale
+const { Content, headings } = await render(post)
+const project = await getPostProject(post, lang)
+---
+
+<ArticleLayout title={title} description={description} cover={cover} headings={headings}>
+  <Fragment slot="meta">
+    <p class="text-ink-soft mt-4 flex flex-wrap gap-x-2 font-mono text-xs">
+      <FormattedDate date={publishedAt} />
+      {
+        updatedAt && (
+          <span>
+            · {t(lang, "post.updatedAt")} <FormattedDate date={updatedAt} />
+          </span>
+        )
+      }
+      <span>· {getReadingTime(post)} {t(lang, "post.readingTime")}</span>
+    </p>
+    <p class="text-ink-soft mt-2 text-sm">{getByline(post, lang)}</p>
+    <TagList tags={tags} class="mt-3" />
+  </Fragment>
+
+  <Content />
+
+  <Fragment slot="footer">
+    {
+      project && (
+        <p class="text-ink-soft mt-12 text-sm">
+          {t(lang, "post.project")}{" "}
+          <a href={getEntryUrl(project)} class="text-signal hover:underline">
+            {project.data.title}
+          </a>
+        </p>
+      )
+    }
+    <EntryNav
+      newer={newer}
+      older={older}
+      list={{ label: t(lang, "post.allPosts"), href: "/blog" }}
+    />
+  </Fragment>
+</ArticleLayout>
