@@ -1,27 +1,51 @@
 ---
 import { ClientRouter } from "astro:transitions"
-import { Font } from "astro:assets"
+import { Font, getImage } from "astro:assets"
+import type { Lang } from "@/i18n/ui"
 import { SITE } from "@/site.config"
 
 interface Props {
   title: string
   description?: string
-  image?: string
+  image?: { src: ImageMetadata; alt: string }
+  // Set on blog posts only.
+  article?: { publishedAt: Date; updatedAt?: Date; authors: string[]; tags: string[] }
 }
 
-const { title: pageTitle, description: pageDescription, image } = Astro.props
+const OG_LOCALES: Record<Lang, string> = { fr: "fr_FR" }
+
+const { title: pageTitle, description: pageDescription, image, article } = Astro.props
 
 const fullTitle = pageTitle.includes(SITE.name) ? pageTitle : `${pageTitle} · ${SITE.name}`
 const description = pageDescription || SITE.description
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
-const socialImage = new URL(image || "/og-image.png", Astro.site)
+// The default image is already at the 1200×630 expected by link previews.
+const socialImagePath = image
+  ? (await getImage({ src: image.src, width: 1200, height: 630, format: "jpg" })).src
+  : "/og-image.png"
+const socialImage = new URL(socialImagePath, Astro.site)
+
+const structuredData = article && {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: pageTitle,
+  description,
+  url: canonicalURL,
+  mainEntityOfPage: canonicalURL,
+  image: socialImage,
+  datePublished: article.publishedAt.toISOString(),
+  dateModified: (article.updatedAt ?? article.publishedAt).toISOString(),
+  author: article.authors.map((name) => ({ "@type": "Person", name })),
+  keywords: article.tags,
+  inLanguage: SITE.locale,
+}
 ---
 
 {/* Global Metadata */}
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="generator" content={Astro.generator} />
-<meta name="author" content={SITE.name} />
+<meta name="author" content={article?.authors.join(", ") ?? SITE.name} />
 
 {/* Canonical URL */}
 <link rel="canonical" href={canonicalURL} />
@@ -31,13 +55,46 @@ const socialImage = new URL(image || "/og-image.png", Astro.site)
 <meta name="title" content={fullTitle} />
 <meta name="description" content={description} />
 <link rel="sitemap" href="/sitemap-index.xml" />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={SITE.name}
+  href={new URL("/rss.xml", Astro.site)}
+/>
 
 {/* Open Graph / Facebook */}
-<meta property="og:type" content="website" />
+<meta property="og:type" content={article ? "article" : "website"} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={OG_LOCALES[SITE.locale]} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={socialImage} />
+{image && <meta property="og:image:alt" content={image.alt} />}
+
+{/* Article */}
+{
+  article && (
+    <>
+      <meta property="article:published_time" content={article.publishedAt.toISOString()} />
+      {article.updatedAt && (
+        <meta property="article:modified_time" content={article.updatedAt.toISOString()} />
+      )}
+      {article.authors.map((author) => (
+        <meta property="article:author" content={author} />
+      ))}
+      {article.tags.map((tag) => (
+        <meta property="article:tag" content={tag} />
+      ))}
+      {/* "<" is escaped so that no title can close this script tag. */}
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")}
+      />
+    </>
+  )
+}
 
 {/* Twitter */}
 <meta name="twitter:card" content="summary_large_image" />
@@ -45,6 +102,7 @@ const socialImage = new URL(image || "/og-image.png", Astro.site)
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={socialImage} />
+{image && <meta name="twitter:image:alt" content={image.alt} />}
 
 {/* Favicons */}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

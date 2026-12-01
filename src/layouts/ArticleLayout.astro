@@ -1,5 +1,6 @@
 ---
 import type { MarkdownHeading } from "astro"
+import type { ComponentProps } from "astro/types"
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import HeaderImage from "@/components/HeaderImage.astro"
 import TableOfContents from "@/components/TableOfContents.astro"
@@ -11,15 +12,18 @@ interface Props {
   title: string
   description: string
   cover?: { src: ImageMetadata; alt: string }
+  // For link previews, when the page header isn't a single image.
+  shareImage?: { src: ImageMetadata; alt: string }
+  article?: ComponentProps<typeof BaseLayout>["article"]
   headings?: MarkdownHeading[]
 }
 
-const { title, description, cover, headings = [] } = Astro.props
+const { title, description, cover, shareImage = cover, article, headings = [] } = Astro.props
 // "footnote-label" is the hidden title that Markdown adds above footnotes.
 const tocHeadings = headings.filter(({ depth, slug }) => depth <= 3 && slug !== "footnote-label")
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} image={shareImage} article={article}>
   <div class="mx-auto max-w-3xl px-6 pt-10 pb-24 sm:pt-16">
     <div class="max-w-2xl">
       <article>

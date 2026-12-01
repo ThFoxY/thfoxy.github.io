@@ -30,6 +30,7 @@ const isCarousel = images.length > 1
   title={title}
   description={description}
   cover={isCarousel ? undefined : images[0]}
+  shareImage={images[0]}
   headings={headings}
 >
   {isCarousel && <Carousel slot="media" images={images} />}

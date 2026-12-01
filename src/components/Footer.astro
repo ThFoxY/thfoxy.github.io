@@ -23,6 +23,8 @@ const year = new Date().getFullYear()
           </a>
         ))
       }
+      {/* The feed isn't a page: it needs a real load, not a client-side navigation. */}
+      <a href="/rss.xml" class="hover:text-signal transition-colors" data-astro-reload>RSS</a>
       <a href="#top" class="hover:text-signal transition-colors">{t(lang, "nav.top")}</a>
     </nav>
   </div>
