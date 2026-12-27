@@ -1,3 +1,8 @@
+> [!NOTE]
+> This is an enhanced "fork" of [astro-starter-portfolio](https://github.com/BracoZS/astro-starter-portfolio),
+> the template designed by [BracoZS](https://github.com/BracoZS). I, [ThFoxY](https://github.com/ThFoxY), added a blog,
+> an online editor and [more features](#added-in-this-version). Many thanks to BracoZS for the original work!
+
 <div align="center">
 
 # Portfolio Starter
@@ -9,13 +14,8 @@ something that looks intentional on day one, without a component library you did
 
 </div>
 
-> [!NOTE]
-> This is an enhanced "fork" of [astro-starter-portfolio](https://github.com/BracoZS/astro-starter-portfolio),
-> the template designed by [BracoZS](https://github.com/BracoZS). [ThFoxY](https://github.com/ThFoxY) added a blog,
-> an online editor and [more features](#added-in-this-version). Many thanks to BracoZS for the original work!
-
 > [!IMPORTANT]
-> The `main` branch holds ThFoxY's own website, in French. To start your own site, use the
+> The `main` branch holds my own portfolio, in French. To start your own site, use the
 > [`example`](https://github.com/ThFoxY/thfoxy.github.io/tree/example) branch: the same features, in English, with sample content.
 
 <br />
