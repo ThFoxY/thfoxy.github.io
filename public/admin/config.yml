@@ -1,0 +1,172 @@
+# Editor served at /admin/. Fields must match the schemas in src/content.config.ts.
+# This file is public: access is granted by GitHub, never by a secret written here.
+backend:
+  name: github
+  repo: your-username/your-username.github.io
+  branch: main
+
+site_url: https://example.com
+media_folder: src/assets/images
+public_folder: /src/assets/images
+
+# Phone photos are resized before upload, and lose their GPS position.
+media_libraries:
+  all:
+    slugify_filename: true
+    transformations:
+      raster_image: { format: webp, quality: 85, width: 2048, height: 2048 }
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+# Zod's .optional() rejects the empty values written by default.
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: blog
+    label: Posts
+    label_singular: Post
+    folder: src/content/blog
+    path: "{{slug}}/en"
+    media_folder: ""
+    public_folder: ""
+    preview_path: "blog/{{slug}}/"
+    thumbnail: cover.src
+    summary: "{{title}}{{draft | ternary(' (draft)', '')}}"
+    sortable_fields:
+      fields: [publishedAt, updatedAt, title]
+      default: { field: publishedAt, direction: descending }
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+    fields:
+      - { name: title, label: Title }
+      - name: description
+        label: Description
+        widget: text
+        maxlength: 160
+        hint: Shown in lists, search results and link previews.
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: true
+        required: false
+        hint: Turn off to publish. A draft stays off the site, but anyone can read it if your repository is public.
+      - name: publishedAt
+        label: Publish date
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        default: "{{now}}"
+      - name: updatedAt
+        label: Last updated (automatic)
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        required: false
+        auto_now: [update]
+      - name: authors
+        label: Authors
+        label_singular: Author
+        widget: list
+        min: 1
+        default: [John Doe]
+      - { name: tags, label: Tags, label_singular: Tag, widget: list, required: false }
+      - name: cover
+        label: Cover image
+        widget: object
+        required: false
+        fields:
+          - { name: src, label: Image, widget: image }
+          - { name: alt, label: Alt text }
+      - name: images
+        label: Carousel
+        label_singular: Image
+        widget: list
+        required: false
+        summary: "{{alt}}"
+        hint: With two images or more, the carousel replaces the cover at the top of the post.
+        fields:
+          - { name: src, label: Image, widget: image }
+          - { name: alt, label: Alt text }
+      - name: project
+        label: Related project
+        widget: relation
+        collection: projects
+        value_field: "{{slug}}"
+        display_fields: [title]
+        search_fields: [title]
+        required: false
+      - { name: body, label: Content, widget: richtext, captioned_images: false }
+
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    path: "{{slug}}/en"
+    media_folder: ""
+    public_folder: ""
+    preview_path: "projects/{{slug}}/"
+    thumbnail: images.*.src
+    summary: "{{title}}{{draft | ternary(' (draft)', '')}}"
+    sortable_fields:
+      fields: [startedAt, endedAt, title]
+      default: { field: startedAt, direction: descending }
+    fields:
+      - { name: title, label: Title }
+      - { name: description, label: Description, widget: text, maxlength: 160 }
+      - { name: draft, label: Draft, widget: boolean, default: true, required: false }
+      - { name: startedAt, label: Start, widget: datetime, type: date, format: YYYY-MM-DD }
+      - name: endedAt
+        label: End
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        required: false
+      - name: updatedAt
+        label: Last updated (automatic)
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        required: false
+        auto_now: [update]
+      - name: status
+        label: Status
+        widget: select
+        options:
+          - { label: In progress, value: in-progress }
+          - { label: Finished, value: finished }
+          - { label: Archived, value: archived }
+      - { name: role, label: Role, required: false }
+      - name: authors
+        label: Authors
+        label_singular: Author
+        widget: list
+        min: 1
+        default: [John Doe]
+      - name: tags
+        label: Technologies
+        label_singular: Technology
+        widget: list
+        required: false
+      - name: images
+        label: Images
+        label_singular: Image
+        widget: list
+        required: false
+        summary: "{{alt}}"
+        hint: A single image is the page header, two or more make a carousel.
+        fields:
+          - { name: src, label: Image, widget: image }
+          - { name: alt, label: Alt text }
+      - name: links
+        label: Links
+        label_singular: Link
+        widget: list
+        required: false
+        summary: "{{label}}"
+        fields:
+          - { name: label, label: Text }
+          - { name: url, label: URL, type: url }
+      - { name: body, label: Content, widget: richtext, captioned_images: false }

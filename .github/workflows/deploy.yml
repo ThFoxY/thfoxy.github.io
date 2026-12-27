@@ -20,8 +20,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6
-        with:
-          package-manager: pnpm@latest
 
   deploy:
     needs: build

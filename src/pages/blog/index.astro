@@ -1,0 +1,31 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import EntryRow from "@/components/EntryRow.astro"
+import { t } from "@/i18n/ui"
+import { SITE } from "@/site.config"
+import { getPosts } from "@/utils/content"
+
+const lang = SITE.locale
+const posts = await getPosts(lang)
+const title = t(lang, "blog.title")
+---
+
+<BaseLayout title={title} description={t(lang, "blog.description")}>
+  <section class="mx-auto max-w-3xl px-6 pt-16 pb-24 sm:pt-24">
+    <h1 class="text-ink mb-8 text-3xl font-semibold tracking-tight sm:text-4xl">
+      {title}
+    </h1>
+
+    {
+      posts.length > 0 ? (
+        <ul>
+          {posts.map((post) => (
+            <EntryRow entry={post} headingTag="h2" />
+          ))}
+        </ul>
+      ) : (
+        <p class="text-ink-soft">{t(lang, "blog.empty")}</p>
+      )
+    }
+  </section>
+</BaseLayout>
