@@ -1,0 +1,172 @@
+# Editor served at /admin/. Fields must match the schemas in src/content.config.ts.
+# This file is public: access is granted by GitHub, never by a secret written here.
+backend:
+  name: github
+  repo: ThFoxY/thfoxy.github.io
+  branch: main
+
+site_url: https://thfoxy.github.io
+media_folder: src/assets/images
+public_folder: /src/assets/images
+
+# Phone photos are resized before upload, and lose their GPS position.
+media_libraries:
+  all:
+    slugify_filename: true
+    transformations:
+      raster_image: { format: webp, quality: 85, width: 2048, height: 2048 }
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+# Zod's .optional() rejects the empty values written by default.
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: blog
+    label: Articles
+    label_singular: Article
+    folder: src/content/blog
+    path: "{{slug}}/fr"
+    media_folder: ""
+    public_folder: ""
+    preview_path: "blog/{{slug}}/"
+    thumbnail: cover.src
+    summary: "{{title}}{{draft | ternary(' (brouillon)', '')}}"
+    sortable_fields:
+      fields: [publishedAt, updatedAt, title]
+      default: { field: publishedAt, direction: descending }
+    view_filters:
+      - { label: Brouillons, field: draft, pattern: true }
+    fields:
+      - { name: title, label: Titre }
+      - name: description
+        label: Description
+        widget: text
+        maxlength: 160
+        hint: Affichée dans les listes, sur Google et dans les aperçus de liens.
+      - name: draft
+        label: Brouillon
+        widget: boolean
+        default: true
+        required: false
+        hint: Décochez pour publier. Un brouillon n'apparaît pas sur le site, mais reste lisible dans le dépôt GitHub public.
+      - name: publishedAt
+        label: Date de publication
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        default: "{{now}}"
+      - name: updatedAt
+        label: Dernière modification (automatique)
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        required: false
+        auto_now: [update]
+      - name: authors
+        label: Auteurs
+        label_singular: Auteur
+        widget: list
+        min: 1
+        default: [David]
+      - { name: tags, label: Tags, label_singular: Tag, widget: list, required: false }
+      - name: cover
+        label: Image de couverture
+        widget: object
+        required: false
+        fields:
+          - { name: src, label: Image, widget: image }
+          - { name: alt, label: Description de l'image }
+      - name: images
+        label: Carrousel
+        label_singular: Image
+        widget: list
+        required: false
+        summary: "{{alt}}"
+        hint: À partir de deux images, le carrousel remplace la couverture en haut de l'article.
+        fields:
+          - { name: src, label: Image, widget: image }
+          - { name: alt, label: Description de l'image }
+      - name: project
+        label: Projet associé
+        widget: relation
+        collection: projects
+        value_field: "{{slug}}"
+        display_fields: [title]
+        search_fields: [title]
+        required: false
+      - { name: body, label: Contenu, widget: richtext, captioned_images: false }
+
+  - name: projects
+    label: Projets
+    label_singular: Projet
+    folder: src/content/projects
+    path: "{{slug}}/fr"
+    media_folder: ""
+    public_folder: ""
+    preview_path: "projects/{{slug}}/"
+    thumbnail: images.*.src
+    summary: "{{title}}{{draft | ternary(' (brouillon)', '')}}"
+    sortable_fields:
+      fields: [startedAt, endedAt, title]
+      default: { field: startedAt, direction: descending }
+    fields:
+      - { name: title, label: Titre }
+      - { name: description, label: Description, widget: text, maxlength: 160 }
+      - { name: draft, label: Brouillon, widget: boolean, default: true, required: false }
+      - { name: startedAt, label: Début, widget: datetime, type: date, format: YYYY-MM-DD }
+      - name: endedAt
+        label: Fin
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        required: false
+      - name: updatedAt
+        label: Dernière modification (automatique)
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        required: false
+        auto_now: [update]
+      - name: status
+        label: Statut
+        widget: select
+        options:
+          - { label: En cours, value: in-progress }
+          - { label: Terminé, value: finished }
+          - { label: Archivé, value: archived }
+      - { name: role, label: Rôle, required: false }
+      - name: authors
+        label: Auteurs
+        label_singular: Auteur
+        widget: list
+        min: 1
+        default: [David]
+      - name: tags
+        label: Technologies
+        label_singular: Technologie
+        widget: list
+        required: false
+      - name: images
+        label: Images
+        label_singular: Image
+        widget: list
+        required: false
+        summary: "{{alt}}"
+        hint: Une seule image sert d'en-tête, deux ou plus forment un carrousel.
+        fields:
+          - { name: src, label: Image, widget: image }
+          - { name: alt, label: Description de l'image }
+      - name: links
+        label: Liens
+        label_singular: Lien
+        widget: list
+        required: false
+        summary: "{{label}}"
+        fields:
+          - { name: label, label: Texte }
+          - { name: url, label: Adresse, type: url }
+      - { name: body, label: Contenu, widget: richtext, captioned_images: false }

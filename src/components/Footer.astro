@@ -1,16 +1,21 @@
 ---
-import { SITE } from '@/site.config';
+import { t } from "@/i18n/ui"
+import { SITE } from "@/site.config"
 
-const year = new Date().getFullYear();
+const lang = SITE.locale
+const year = new Date().getFullYear()
 ---
 
 <footer class="border-line border-t">
   <div
-    class="text-ink-soft mx-auto flex max-w-3xl flex-col gap-4 px-6 py-8 font-mono text-xs sm:flex-row sm:items-center sm:justify-between"
+    class="text-ink-soft mx-auto flex max-w-3xl flex-col gap-4 px-6 py-8 text-sm sm:flex-row sm:items-center sm:justify-between"
   >
-    <p>© {year} {SITE.name}. Built with Astro. By BracoZS</p>
+    <p>© {year} {SITE.name}</p>
 
-    <nav class="flex items-center gap-4" aria-label="Social">
+    <nav
+      class="flex flex-wrap items-center gap-x-4 gap-y-1 whitespace-nowrap"
+      aria-label={t(lang, "nav.social")}
+    >
       {
         SITE.social.map((link) => (
           <a href={link.href} class="hover:text-signal transition-colors" rel="me">
@@ -18,7 +23,9 @@ const year = new Date().getFullYear();
           </a>
         ))
       }
-      <a href="#top" class="hover:text-signal transition-colors"> Top ↑ </a>
+      {/* The feed isn't a page: it needs a real load, not a client-side navigation. */}
+      <a href="/rss.xml" class="hover:text-signal transition-colors" data-astro-reload>RSS</a>
+      <a href="#top" class="hover:text-signal transition-colors">{t(lang, "nav.top")}</a>
     </nav>
   </div>
 </footer>

@@ -1,22 +1,24 @@
 // Edit this file to re-label the entire site. Header, Footer, the homepage
 // and SEO defaults all read from here instead of hardcoding copy.
 export const SITE = {
-  name: 'John Doe',
-  role: 'Product design & frontend engineering',
-  email: 'johndoe@example.com',
-  tagline: 'I design and build interfaces that hold up under real use.',
+  name: "David Melocco",
+  email: "davidmel7562@gmail.com",
+  tagline:
+    "J'écris lorsque j'en ai envie, je supervise du code quand j'en ai besoin, et je partage lorsque je le sens.",
+  bio: "Pendant deux ans, j'ai renoncé à l'intelligence artificielle pour apprendre par moi-même. Aujourd'hui, je l'utilise au quotidien. Résultat : je réponds à bien plus de besoins personnels et professionnels que je ne l'aurais cru possible. À 20 ans, voici mon histoire en tant qu'étudiant-développeur qui écrit de temps en temps.",
   description:
-    'Portfolio of John Doe — product design and frontend engineering, with an emphasis on speed, clarity, and the details most people skip.',
-  status: 'Currently building at Studio Co · open to new work, Q3 2026',
+    "Portfolio & blog de David Melocco, étudiant-développeur et rédacteur de temps en temps.",
   social: [
-    { label: 'GitHub', href: 'https://github.com/your-username' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/your-username' },
-    { label: 'X', href: 'https://x.com/your-username' },
+    { label: "GitHub", href: "https://github.com/ThFoxY" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/david-melocco-4ba965341/" },
+    { label: "CV", href: "https://thfoxy.github.io/cv/" },
   ],
-  locale: 'en',
-} as const;
+  locale: "fr",
+} as const
 
+// `key` points at the label in src/i18n/ui.ts.
 export const NAV_LINKS = [
-  { label: 'Work', href: '/work' },
-  { label: 'About', href: '/about' },
-] as const;
+  { key: "nav.blog", href: "/blog" },
+  { key: "nav.projects", href: "/projects" },
+  { key: "nav.about", href: "/about" },
+] as const
