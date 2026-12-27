@@ -155,7 +155,8 @@ checked by the schemas in `src/content.config.ts`, and the sample content shows 
 Each save is a commit on `main`, which publishes the site again.
 
 To edit local files instead, run `npm run dev`, open `/admin/index.html` in Chrome or Edge
-and choose to work with a local repository. No token is needed.
+and choose to work with a local repository. No token is needed. On Windows, `editor.cmd` does
+the first two steps in one click; `npx astro dev stop` stops the server.
 
 > [!WARNING]
 > In a public repository, anyone can read the drafts you save online. Write them locally
